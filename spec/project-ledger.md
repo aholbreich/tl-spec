@@ -1,10 +1,10 @@
 # Task Ledger Format: Project Ledger
 
-**Version:** 0.12.0 (draft)
+**Version:** 0.12.0
 **Ledger version:** 1
 **Date:** 2026-09-08 (release date of `tl` 0.12.0, the version this document describes)
 
-A project ledger is a task ledger kept as plain files in a `.tl` directory of a project, usually a Git repository. This document defines that directory and how several programs write to it safely. It is part of the [Task Ledger Format](../README.md): the task document and the allowed changes are defined in [`task.md`](task.md), the event record in [`events.md`](events.md).
+This document defines the `.tl` directory of a [project ledger](terms.md#project-ledger) and how several programs write to it safely. The project is usually a Git repository. It is part of the [Task Ledger Format](../README.md): the task document and the allowed changes are defined in [`task.md`](task.md), the event record in [`events.md`](events.md).
 
 Section numbers such as "task 6.2" refer to `task.md`.
 
@@ -95,34 +95,8 @@ This protocol provides items 3 and 4 of task 11: the lock makes read, check and 
 A ledger directory is meant to be committed together with the project it belongs to, so that the tasks and their history can be read at any commit.
 
 1. `.lock` SHOULD NOT be committed. Files ending in `.tmp` SHOULD NOT be committed.
-2. The lock coordinates programs that work on the same directory. It does not coordinate separate clones of a repository. Two clones can change the same task or append to the event log, and the changes meet in a merge. This version defines no merge rules; see Appendix C of `task.md`.
+2. The lock coordinates programs that work on the same directory. It does not coordinate separate clones of a repository. Two clones can change the same task or append to the event log, and the changes meet in a merge. This version defines no merge rules; see [Out of scope and open questions](task.md#out-of-scope-and-open-questions).
 
-## Appendix A. Example
+## Worked example
 
-*Informative.*
-
-`.tl/config.yaml` as written by `tl` 0.12:
-
-```yaml
-# tl task ledger: https://github.com/aholbreich/tl
-format: tl
-version: 1
-default_claim_ttl: 60m
-id_prefix: task
-actors:
-  require_actor: true
-```
-
-A ledger directory with two tasks:
-
-```
-.tl/
-  config.yaml
-  README.md
-  events.jsonl
-  tasks/
-    task-k5g.md
-    task-x3n.md
-```
-
-The content of `tasks/task-x3n.md` and the matching lines of `events.jsonl` are shown in Appendix A of `task.md`.
+See the [walkthrough](../examples/project-ledger/README.md) and its [ledger directory](../examples/project-ledger/.tl/).

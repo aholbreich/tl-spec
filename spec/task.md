@@ -1,23 +1,25 @@
-# Task Ledger Format: Task
+# Task
 
-**Version:** 0.12.0 (draft)
+**Version:** 0.12.0
 **Date:** 2026-09-08 (release date of `tl` 0.12.0, the version this document describes)
 
-A task ledger is a set of tasks in which humans and AI coding agents record, claim, hand over and finish work. This document defines the task and the rules for changing it. It does not say where a ledger is kept.
+This document defines the task and the rules for changing it. It does not say where a ledger is kept.
+The taks is Markdown file in which humans and AI agents record requiremnts, claim work, hand over and acomplishing it.
 
-Version 0.12.0 is the first version. Its number matches [`tl`](https://github.com/aholbreich/tl) 0.12.0, because it describes the format as it exists in ledgers written by that version. It adds no features. Where the tool and its own documentation disagree, this document states one rule and lists the difference in [Appendix B](#appendix-b-known-deviations-of-tl-0120).
+Version 0.12.0 is the first version. Its number matches [`tl`](https://github.com/aholbreich/tl) 0.12.0, because it describes the format as it exists in ledgers written by that version. It adds no features.
 
 ## 1. Structure of the specification
 
-The specification consists of three documents.
+The specification consists of four documents.
 
 | Document | Defines |
 |---|---|
 | `task.md` (this document) | The task: the task document, notes, statuses and the allowed changes, claims, dependencies, references and actors. Also what any store of a ledger has to guarantee. |
 | [`events.md`](events.md) | The event: the record that a change happened. |
 | [`project-ledger.md`](project-ledger.md) | The project ledger: a ledger kept as files in a `.tl` directory of a project, usually a Git repository. |
+| [`terms.md`](terms.md) | Vocabulary shared by the task, event and project ledger rules. |
 
-The first two hold wherever a ledger is kept. The third describes one way of keeping it, the only one defined so far.
+The task and event rules hold wherever a ledger is kept. The project ledger is the only kind of store defined so far.
 
 The unit that is stored, sent and edited is the **task document**: a text in Markdown with a YAML frontmatter block (section 4). Wherever a ledger is kept, it keeps task documents; no other form of a task is defined.
 
@@ -34,16 +36,7 @@ A program conforms as a reader or as a writer if it satisfies every requirement 
 
 ## 3. Terms
 
-- **Ledger:** a set of tasks together with the record of the changes made to them, kept in one store.
-- **Store:** where a ledger is kept, for example a directory, a database or a message queue.
-- **Project ledger:** a ledger kept in a `.tl` directory of a project ([`project-ledger.md`](project-ledger.md)).
-- **Task:** one unit of work.
-- **Task document:** the text that represents a task (section 4).
-- **Actor:** the name under which a human or a program acts on the ledger.
-- **Claim:** an actor's statement that it is working on a task.
-- **Lease:** the period for which a claim is valid.
-- **Mutation:** one logical change to the ledger, for example "claim task X".
-- **Event:** the record that one mutation happened ([`events.md`](events.md)).
+Shared terms are defined in [Terms](terms.md).
 
 ## 4. Task document
 
@@ -76,7 +69,7 @@ Writers MUST write only these constructs:
 | String, plain | Unquoted, on one line | `title: Add login validation` |
 | String, single-quoted | `'...'`, a quote inside is doubled | `title: 'Fix: it''s broken'` |
 | String, double-quoted | `"..."` with backslash escapes | `title: "123"` |
-| String with line breaks | Literal block scalar `\|-`, content indented two spaces deeper | see 4.5, `pending.question` |
+| String with line breaks | Literal block scalar `\|-`, content indented two spaces deeper | see `pending.question` in the [example task](../examples/project-ledger/.tl/tasks/task-x3n.md) |
 | Empty list | `[]` | `tags: []` |
 | List | One item per line, `- ` indented two spaces | `  - auth` |
 | Nested mapping | Keys indented two spaces | `claim:` followed by `  actor: null` |
@@ -103,20 +96,20 @@ Every timestamp is an RFC 3339 date-time in UTC with the `Z` suffix and a precis
 
 | Field | Type | Requirement | Meaning |
 |---|---|---|---|
-| `id` | string | REQUIRED | The task identifier (4.4). |
-| `title` | string | REQUIRED, not blank, one line | Summary of the work. |
-| `status` | string | REQUIRED | One of the six statuses in section 6. |
-| `priority` | string | REQUIRED | `low`, `medium` or `high`. |
+| `id` | string | **REQUIRED** | The task identifier (4.4). |
+| `title` | string | **REQUIRED**, not blank, one line | Summary of the work. |
+| `status` | string | **REQUIRED** | One of the six statuses in section 6. |
+| `priority` | string | **REQUIRED** | `low`, `medium` or `high`. |
 | `type` | string | RECOMMENDED | Free-form kind of work, for example `task`, `bug`, `chore`. |
-| `created_at` | timestamp | REQUIRED | When the task was created. Never changes. |
-| `updated_at` | timestamp | REQUIRED | When the task document was last changed. |
-| `created_by` | string | REQUIRED | The actor that created the task. Never changes. |
-| `assignee` | null | REQUIRED | Reserved. Writers MUST write `null`. |
-| `depends_on` | list of strings | REQUIRED, may be empty | Identifiers of tasks that must be `done` first (section 8). |
-| `claim` | mapping | REQUIRED | The current claim (section 7). |
+| `created_at` | timestamp | **REQUIRED** | When the task was created. Never changes. |
+| `updated_at` | timestamp | OPTIONAL | When the task document was last changed. |
+| `created_by` | string | OPTIONAL | The actor that created the task. Never changes. |
+| `assignee` | null | OPTIONAL | Reserved. Writers MUST write `null`. |
+| `depends_on` | list of strings | OPTIONAL, may be empty | Identifiers of tasks that must be `done` first (section 8). |
+| `claim` | mapping | OPTIONAL | The current claim (section 7). |
 | `pending` | mapping | Conditional | Present if and only if `status` is `pending_human` (6.3). |
-| `tags` | list of strings | REQUIRED, may be empty | Free-form labels. |
-| `references` | list of strings | OPTIONAL | Pointers to related material (section 9). Omitted when empty. |
+| `tags` | list of strings | OPTIONAL, may be empty | Free-form labels. |
+| `references` | list of strings | OPTIONAL | Context for the task, such as relevant file paths or URLs (section 9). Omitted when empty. |
 
 The `claim` mapping:
 
@@ -278,7 +271,7 @@ Leases are compared against the wall clock of the machine that evaluates them. M
 
 ## 9. References
 
-A reference is an opaque string that points at related material: a path in a repository, a URL, an identifier in another system, or free text.
+Use `references` to give a human or agent context for the work: for example, the path to the code to change, the tests that describe expected behavior, or the URL of an issue that explains a decision. Unlike `depends_on`, references do not affect whether a task is ready. Each reference is an opaque string; external identifiers and free text are also valid.
 
 1. Writers MUST store a reference exactly as given.
 2. `references` MUST NOT contain the same string twice.
@@ -325,100 +318,8 @@ A task is represented as an object with the frontmatter fields under the same na
 
 `references` is always present as an array, also when empty. A program that receives a JSON view and needs to change the task MUST change the task document, not rebuild a document from the view.
 
-## 13. Versions
 
-1. The specification has one version for all its documents. Versions follow Semantic Versioning and are published as Git tags of the form `v0.12.0`, with a changelog entry for each.
-2. The first version is 0.12.0. While the version is below 1.0, a new minor version may change any rule.
-3. A ledger carries a separate **ledger version** that a program reads from the store; for a project ledger it is the `version` key in `config.yaml`. It changes only when a ledger written under new rules can no longer be read correctly by a program that implements the old ones. From specification version 1.0 on, a change that makes a conforming ledger non-conforming requires a new ledger version.
-4. A task document carries no version of its own.
-
-## Appendix A. Example
-
-*Informative.*
-
-A task document, claimed and in progress:
-
-```markdown
----
-id: task-x3n
-title: Add login validation
-status: in_progress
-priority: medium
-type: task
-created_at: 2026-05-17T00:45:40Z
-updated_at: 2026-05-17T01:02:11Z
-created_by: human
-assignee: null
-depends_on:
-  - task-k5g
-claim:
-  actor: claude-code
-  claimed_at: 2026-05-17T00:58:03Z
-  expires_at: 2026-05-17T01:58:03Z
-  heartbeat_at: 2026-05-17T00:58:03Z
-tags:
-  - auth
-references:
-  - src/auth/login.go
-  - https://example.org/issues/412
----
-
-## Description
-
-Validate the email format and require a password.
-
-## Notes
-
-- 2026-05-17T01:02:11Z [claude-code] note: Validation added in src/auth/login.go; unit tests pass. Rate limiting not touched.
-```
-
-The frontmatter of the same task after the agent asked a question:
-
-```yaml
-status: pending_human
-claim:
-  actor: null
-  claimed_at: null
-  expires_at: null
-  heartbeat_at: null
-pending:
-  question: |-
-    Which OAuth provider should we ship first?
-    GitHub is ready, Google needs a review.
-  requester: claude-code
-  requested_at: 2026-05-17T01:15:22Z
-```
-
-The events of these mutations, in order:
-
-```json
-{"time":"2026-05-17T00:45:40Z","event":"created","task_id":"task-x3n","actor":"human"}
-{"time":"2026-05-17T00:45:40Z","event":"reference_added","task_id":"task-x3n","actor":"human","value":"src/auth/login.go"}
-{"time":"2026-05-17T00:45:40Z","event":"reference_added","task_id":"task-x3n","actor":"human","value":"https://example.org/issues/412"}
-{"time":"2026-05-17T00:58:03Z","event":"claimed","task_id":"task-x3n","actor":"claude-code"}
-{"time":"2026-05-17T01:02:11Z","event":"note_added","task_id":"task-x3n","actor":"claude-code"}
-{"time":"2026-05-17T01:15:22Z","event":"pending_requested","task_id":"task-x3n","actor":"claude-code"}
-```
-
-## Appendix B. Known deviations of tl 0.12.0
-
-*Informative.* Observed on 2026-12-08 by reading the source at commit `c19cc1d` and by running `tl` 0.12.0 against a scratch ledger. Each item names the rule this document states and what the tool does.
-
-The rules of the three documents were also checked against 604 task files and 3,893 event lines from 18 ledgers written by `tl` between May and December 2026. 602 task files conform. Two carry a `pending` mapping on a final status (item 4). 179 event lines have no `actor` (item 6, and older versions of the tool). No dependency cycle and no dependency on a missing task was found. Their frontmatter uses only plain and single-quoted strings, `null`, `[]`, lists and nested mappings.
-
-1. **Unknown frontmatter keys are dropped** (4.5, rule 2). `tl` rewrites a task document from the fields it knows; a key added by another program is gone after the next `tl` mutation. Other body sections are kept.
-2. **A task with an expired claim cannot be claimed** (7.2, 7.3). `tl ready` lists it, but `tl claim` rejects it because its status is `in_progress`, also for the actor that held the claim. `--force` or `tl doctor --fix` is needed.
-3. **Block and ask are not limited to `open` and `in_progress`** (6.2). `tl block` and `tl pending` accept a task in any status, including `done`, and move it out of a final status.
-4. **Cancel leaves `pending` in place** when the task was `pending_human` (6.1, 6.2).
-5. **Release does not check the status** (6.2). It requires a claim, not `in_progress`.
-6. **Dependency changes do not set `updated_at`, and their events carry no actor** (4.5 rule 3; `events.md` 2). Older versions also wrote `reference_added`, `reference_removed` and `refined` without an actor, and `tl doctor --fix` writes `refined` with a `value`.
-7. **Adding a dependency is not checked** (8, rule 2). `tl dep add` accepts a dependency of a task on itself and one that closes a cycle. `tl doctor` reports both afterwards.
-8. **The actor `unknown` is not rejected everywhere** (10, rule 5). `tl claim`, `release`, `close`, `cancel`, `pending` and `remove` reject it; `tl block` does not check. Read from the source, not observed.
-9. **`create` defaults the actor to `human`** when none is given, also when an agent runs it.
-10. **Refine is not limited to non-final statuses** (6.2).
-11. **A title may contain line breaks** (4.5). `tl create` accepts one and writes it as a block scalar.
-
-## Appendix C. Not in this version
+## Out of scope and open questions
 
 *Informative.* Subjects that were left out on purpose, so that this version describes existing ledgers without change.
 

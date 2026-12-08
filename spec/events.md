@@ -1,13 +1,13 @@
 # Task Ledger Format: Events
 
-**Version:** 0.12.0 (draft)
+**Version:** 0.12.0
 **Date:** 2026-09-08 (release date of `tl` 0.12.0, the version this document describes)
 
-An event is the record that one change to a ledger happened. This document defines that record. It is part of the [Task Ledger Format](../README.md). The changes themselves, and which event each one produces, are defined in section 6.2 of [`task.md`](task.md). Where events are kept is defined for each kind of store, for a project ledger in [`project-ledger.md`](project-ledger.md).
+This document defines the record for an [event](terms.md#event). It is part of the [Task Ledger Format](../README.md). The changes themselves, and which event each one produces, are defined in section 6.2 of [`task.md`](task.md). Where events are kept is defined for each kind of store, for a project ledger in [`project-ledger.md`](project-ledger.md).
 
 ## 1. Conformance
 
-The key words MUST, MUST NOT, REQUIRED, SHOULD, SHOULD NOT, RECOMMENDED, MAY and OPTIONAL are to be interpreted as described in BCP 14 (RFC 2119, RFC 8174) when, and only when, they appear in capitals. The roles **reader** and **writer**, and the terms **mutation**, **actor** and **timestamp**, are those of [`task.md`](task.md).
+The key words MUST, MUST NOT, REQUIRED, SHOULD, SHOULD NOT, RECOMMENDED, MAY and OPTIONAL are to be interpreted as described in BCP 14 (RFC 2119, RFC 8174) when, and only when, they appear in capitals. See [Terms](terms.md) for [mutation](terms.md#mutation) and [actor](terms.md#actor). The [reader and writer roles](task.md#2-conformance) and [timestamp format](task.md#43-timestamps) are defined in `task.md`.
 
 ## 2. Event record
 
@@ -56,15 +56,8 @@ An event is a JSON object with these members:
 
 The task documents are the state of the ledger. Events are an audit trail: they say that something happened, when, and by whom. They do not contain enough to rebuild the task documents, and a reader MUST NOT derive a task's current state from them.
 
-Whether events should carry their content, so that a ledger could be rebuilt from them or sent as a stream, is left open; see Appendix C of [`task.md`](task.md).
+Whether events should carry their content, so that a ledger could be rebuilt from them or sent as a stream, is left open; see [Out of scope and open questions](task.md#out-of-scope-and-open-questions).
 
-## Appendix A. Example
+## Worked example
 
-*Informative.*
-
-```json
-{"time":"2026-05-17T00:45:40Z","event":"created","task_id":"task-x3n","actor":"human"}
-{"time":"2026-05-17T00:45:40Z","event":"reference_added","task_id":"task-x3n","actor":"human","value":"src/auth/login.go"}
-{"time":"2026-05-17T00:58:03Z","event":"claimed","task_id":"task-x3n","actor":"claude-code"}
-{"time":"2026-05-17T01:02:11Z","event":"note_added","task_id":"task-x3n","actor":"claude-code"}
-```
+See the [walkthrough](../examples/project-ledger/README.md) and its [event log](../examples/project-ledger/.tl/events.jsonl).

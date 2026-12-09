@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="640" viewBox="0 0 1280 640">
+  <defs>
+    <linearGradient id="tl" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#00d9a6"/>
+      <stop offset="1" stop-color="#00a2ff"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#0f6b66" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#0f6b66" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M40 0H0V40" fill="none" stroke="#ffffff" stroke-opacity="0.03" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="1280" height="640" fill="#0f131a"/>
+  <rect width="1280" height="640" fill="url(#grid)"/>
+  <ellipse cx="330" cy="300" rx="460" ry="300" fill="url(#glow)"/>
+
+  <!-- left: name -->
+  <g font-family="JetBrainsMono Nerd Font, JetBrains Mono, monospace">
+    <text x="96" y="268" font-size="200" font-weight="800" fill="url(#tl)" letter-spacing="-6">tl</text>
+    <text x="352" y="268" font-size="44" font-weight="700" fill="#00c9a7" letter-spacing="14">SPEC</text>
+  </g>
+  <g font-family="Adwaita Sans, Liberation Sans, sans-serif">
+    <text x="100" y="352" font-size="46" font-weight="600" fill="#e6edf3">Task Ledger Format</text>
+    <text x="100" y="402" font-size="25" fill="#9aa4b2">Plain files in Git where humans and</text>
+    <text x="100" y="436" font-size="25" fill="#9aa4b2">AI coding agents coordinate work.</text>
+  </g>
+  <g font-family="JetBrainsMono Nerd Font, JetBrains Mono, monospace" font-size="17" fill="#9aa4b2">
+    <rect x="100" y="486" width="170" height="38" rx="19" fill="#161c26" stroke="#263041"/>
+    <text x="185" y="511" text-anchor="middle">task document</text>
+    <rect x="284" y="486" width="184" height="38" rx="19" fill="#161c26" stroke="#263041"/>
+    <text x="376" y="511" text-anchor="middle">claims + leases</text>
+    <rect x="482" y="486" width="110" height="38" rx="19" fill="#161c26" stroke="#263041"/>
+    <text x="537" y="511" text-anchor="middle">events</text>
+  </g>
+
+  <!-- right: a task document -->
+  <g>
+    <rect x="690" y="84" width="494" height="472" rx="12" fill="#151a23" stroke="#263041" stroke-width="1.5"/>
+    <path d="M690 96a12 12 0 0 1 12-12h470a12 12 0 0 1 12 12v30H690z" fill="#1c222d"/>
+    <text x="937" y="112" text-anchor="middle" font-family="JetBrainsMono Nerd Font, JetBrains Mono, monospace" font-size="16" fill="#9aa4b2">.tl/tasks/task-x3n.md</text>
+    <g font-family="JetBrainsMono Nerd Font, JetBrains Mono, monospace" font-size="19" xml:space="preserve">
+      <text x="718" y="164" fill="#5c6675">---</text>
+      <text x="718" y="194"><tspan fill="#6cb6ff">id:</tspan><tspan fill="#e6edf3"> task-x3n</tspan></text>
+      <text x="718" y="224"><tspan fill="#6cb6ff">title:</tspan><tspan fill="#e6edf3"> Add login validation</tspan></text>
+      <text x="718" y="254"><tspan fill="#6cb6ff">status:</tspan><tspan fill="#f0b340"> pending_human</tspan></text>
+      <text x="718" y="284"><tspan fill="#6cb6ff">depends_on:</tspan></text>
+      <text x="718" y="314"><tspan fill="#5c6675">  - </tspan><tspan fill="#00d9a6">task-k5g</tspan></text>
+      <text x="718" y="344"><tspan fill="#6cb6ff">pending:</tspan></text>
+      <text x="718" y="374"><tspan fill="#6cb6ff">  question:</tspan><tspan fill="#e6edf3"> Which message for</tspan></text>
+      <text x="718" y="404"><tspan fill="#e6edf3">    an invalid email?</tspan></text>
+      <text x="718" y="434"><tspan fill="#6cb6ff">  requester:</tspan><tspan fill="#00d9a6"> pi</tspan></text>
+      <text x="718" y="464" fill="#5c6675">---</text>
+      <text x="718" y="500" fill="#e6edf3" font-weight="700">## Notes</text>
+      <text x="718" y="530" font-size="16"><tspan fill="#5c6675">- 01:14Z </tspan><tspan fill="#00d9a6">[pi]</tspan><tspan fill="#9aa4b2"> note: Verified inline error…</tspan></text>
+    </g>
+  </g>
+</svg>

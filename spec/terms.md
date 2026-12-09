@@ -1,7 +1,8 @@
 # Task Ledger Format: Terms
 
-**Version:** 0.12.0
-**Date:** 2026-09-08 (release date of `tl` 0.12.0, the version this document describes)
+- **Version:** 0.12.0
+- **Date:** 2026-12-08
+- **Describes:** the format as written by `tl` 0.12.0 (released 2026-09-08)
 
 These terms are shared across the specification. The linked sections define the rules.
 

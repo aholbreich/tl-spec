@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Question or discussion
+    url: https://github.com/aholbreich/tl/discussions
+    about: General questions and ideas that are not yet a proposal go to Discussions in the tl repository.
+  - name: Bug in the tl command-line tool
+    url: https://github.com/aholbreich/tl/issues
+    about: Report problems with the tool in its own repository.

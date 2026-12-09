@@ -1,10 +1,11 @@
 # Task
 
-**Version:** 0.12.0
-**Date:** 2026-09-08 (release date of `tl` 0.12.0, the version this document describes)
+- **Version:** 0.12.0
+- **Date:** 2026-12-08
+- **Describes:** the format as written by `tl` 0.12.0 (released 2026-09-08)
 
 This document defines the task and the rules for changing it. It does not say where a ledger is kept.
-The taks is Markdown file in which humans and AI agents record requiremnts, claim work, hand over and acomplishing it.
+A task is a Markdown file in which humans and AI agents record requirements, claim work, hand it over and complete it.
 
 Version 0.12.0 is the first version. Its number matches [`tl`](https://github.com/aholbreich/tl) 0.12.0, because it describes the format as it exists in ledgers written by that version. It adds no features.
 
@@ -318,19 +319,3 @@ A task is represented as an object with the frontmatter fields under the same na
 
 `references` is always present as an array, also when empty. A program that receives a JSON view and needs to change the task MUST change the task document, not rebuild a document from the view.
 
-
-## Out of scope and open questions
-
-*Informative.* Subjects that were left out on purpose, so that this version describes existing ledgers without change.
-
-- **Acceptance criteria.** A defined `## Acceptance` section with a checklist, and what a writer does with unchecked items on close.
-- **More note kinds,** for example `handoff` and `decision`, and multi-line notes.
-- **Events that carry their content.** A `note_added` event does not contain the note, so a ledger cannot be rebuilt from its events or sent as a stream of events. Whether the task document or the event becomes the primary record in a store such as a queue is an open decision.
-- **Ledgers in a database or a message queue.** A document for each will be written when an implementation needs it. Until a second kind of store is defined, the line between this document and `project-ledger.md` is untested and rules may move.
-- **Ledger identity.** A task identifier is unique only within its ledger. Tasks from several ledgers in one store need an identifier for the ledger.
-- **A revision of the task document.** Stores without a lock need a way to say "change this task only if it is still the version I read".
-- **A format version inside the task document,** so that a document that travels alone can say which rules it follows.
-- **Concurrent changes in separate copies of a ledger,** and how to merge them.
-- **Identifier width.** Three characters give 46,656 identifiers per ledger.
-- **Notifications, due dates, areas, links to specification files, synchronisation with external trackers.**
-- **A conformance kit:** fixture ledgers, schemas for the frontmatter and the event record, and scenarios that assert on the state of a ledger.

@@ -1,7 +1,8 @@
 # Task Ledger Format: Events
 
-**Version:** 0.12.0
-**Date:** 2026-09-08 (release date of `tl` 0.12.0, the version this document describes)
+- **Version:** 0.12.0
+- **Date:** 2026-12-08
+- **Describes:** the format as written by `tl` 0.12.0 (released 2026-09-08)
 
 This document defines the record for an [event](terms.md#event). It is part of the [Task Ledger Format](../README.md). The changes themselves, and which event each one produces, are defined in section 6.2 of [`task.md`](task.md). Where events are kept is defined for each kind of store, for a project ledger in [`project-ledger.md`](project-ledger.md).
 
@@ -56,7 +57,7 @@ An event is a JSON object with these members:
 
 The task documents are the state of the ledger. Events are an audit trail: they say that something happened, when, and by whom. They do not contain enough to rebuild the task documents, and a reader MUST NOT derive a task's current state from them.
 
-Whether events should carry their content, so that a ledger could be rebuilt from them or sent as a stream, is left open; see [Out of scope and open questions](task.md#out-of-scope-and-open-questions).
+Whether events should carry their content, so that a ledger could be rebuilt from them or sent as a stream, is left open; see [Out of scope and open questions](../README.md#out-of-scope-and-open-questions).
 
 ## Worked example
 
